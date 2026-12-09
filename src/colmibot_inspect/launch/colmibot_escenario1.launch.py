@@ -3,7 +3,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
@@ -12,6 +12,11 @@ from launch_ros.actions import Node
 def generate_launch_description():
     pkg_desc = get_package_share_directory('robot_description')
     mundo = os.path.join(pkg_desc, 'launch', 'gazebo_escenario1.launch.py')
+    # Robot sin mallas para la VM de Parallels (igual que en escenarioLab): con
+    # render por software las mallas del robot completo salen en la camara y en
+    # los ToF, que ven un "obstaculo" permanente enfrente
+    mundo_simple = os.path.join(pkg_desc, 'launch', 'gazebo_simple.launch.py')
+    robot_simple = LaunchConfiguration('robot_simple')
     aruco = os.path.join(pkg_desc, 'launch', 'aruco.launch.py')
 
     ruta = LaunchConfiguration('ruta')
@@ -35,12 +40,26 @@ def generate_launch_description():
                               description='Abre ventana de box_detector al tomar cada foto'),
         DeclareLaunchArgument('panel', default_value='true',
                               description='Abre el panel de inspeccion Tkinter'),
+        DeclareLaunchArgument('robot_simple', default_value='false',
+                              description='true: robot sin mallas (gazebo_simple, para la VM de Parallels)'),
 
         # 1. Ambiente (incluye obstaculos_escenario1.py en robot_description)
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(mundo),
             launch_arguments={'control': 'false', 'obstaculos': obstaculos}.items(),
+            condition=UnlessCondition(robot_simple),
         ),
+        # Con robot_simple: mismo mundo y pose inicial (6.5, 4.5, -90 grados) y las
+        # mismas cajas rojas dinamicas, que no dependen del modelo del robot
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(mundo_simple),
+            launch_arguments={'mundo': 'escenario1', 'control': 'false'}.items(),
+            condition=IfCondition(robot_simple),
+        ),
+        Node(package='robot_description', executable='obstaculos_escenario1.py',
+             output='screen', parameters=[sim],
+             condition=IfCondition(PythonExpression([
+                 "'", robot_simple, "' == 'true' and '", obstaculos, "' == 'true'"]))),
 
         # 2. Componentes
         Node(package='colmibot_inspect', executable='tof_to_range',

@@ -1,0 +1,93 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1138 >>
+stream
+0.6 G 0.5 w [4 3] 0 d 70.87 236.69 453.54 453.54 re S [] 0 d
+0 g
+155.908 321.732 283.465 283.465 re f
+1 g
+203.152 463.465 47.244 47.244 re f
+250.396 463.465 47.244 47.244 re f
+297.640 463.465 47.244 47.244 re f
+344.884 463.465 47.244 47.244 re f
+203.152 416.221 47.244 47.244 re f
+344.884 416.221 47.244 47.244 re f
+203.152 368.976 47.244 47.244 re f
+297.640 368.976 47.244 47.244 re f
+0 g
+BT /F1 22 Tf 70.87 712.91 Td (ArUco ID 1  -  DICT_4X4_50) Tj ET
+BT /F1 11 Tf 70.87 211.18 Td (Punto de control 1 de la ruta \(cajas en x = 3.00 m\).) Tj ET
+BT /F1 10 Tf 70.87 194.17 Td (Imprimir al 100 % \(tamano real, sin "ajustar a la pagina"\).) Tj ET
+BT /F1 10 Tf 70.87 180.00 Td (Verificar con regla: el cuadro negro debe medir 10.0 cm por lado.) Tj ET
+BT /F1 10 Tf 70.87 165.83 Td (Recortar por la linea punteada \(16 x 16 cm\): deja 3 cm de margen blanco.) Tj ET
+0 G 0.8 w 70.87 62.36 m 212.60 62.36 l S
+70.87 62.36 m 70.87 72.28 l S
+99.21 62.36 m 99.21 68.03 l S
+127.56 62.36 m 127.56 68.03 l S
+155.91 62.36 m 155.91 68.03 l S
+184.25 62.36 m 184.25 68.03 l S
+212.60 62.36 m 212.60 72.28 l S
+BT /F1 9 Tf 221.10 59.36 Td (control: 5 cm) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1138 >>
+stream
+0.6 G 0.5 w [4 3] 0 d 70.87 236.69 453.54 453.54 re S [] 0 d
+0 g
+155.908 321.732 283.465 283.465 re f
+1 g
+203.152 510.709 47.244 47.244 re f
+297.640 510.709 47.244 47.244 re f
+344.884 510.709 47.244 47.244 re f
+250.396 463.465 47.244 47.244 re f
+344.884 463.465 47.244 47.244 re f
+297.640 416.221 47.244 47.244 re f
+344.884 416.221 47.244 47.244 re f
+297.640 368.976 47.244 47.244 re f
+0 g
+BT /F1 22 Tf 70.87 712.91 Td (ArUco ID 0  -  DICT_4X4_50) Tj ET
+BT /F1 11 Tf 70.87 211.18 Td (Punto de control 2 de la ruta \(cajas en x = 0.50 m\).) Tj ET
+BT /F1 10 Tf 70.87 194.17 Td (Imprimir al 100 % \(tamano real, sin "ajustar a la pagina"\).) Tj ET
+BT /F1 10 Tf 70.87 180.00 Td (Verificar con regla: el cuadro negro debe medir 10.0 cm por lado.) Tj ET
+BT /F1 10 Tf 70.87 165.83 Td (Recortar por la linea punteada \(16 x 16 cm\): deja 3 cm de margen blanco.) Tj ET
+0 G 0.8 w 70.87 62.36 m 212.60 62.36 l S
+70.87 62.36 m 70.87 72.28 l S
+99.21 62.36 m 99.21 68.03 l S
+127.56 62.36 m 127.56 68.03 l S
+155.91 62.36 m 155.91 68.03 l S
+184.25 62.36 m 184.25 68.03 l S
+212.60 62.36 m 212.60 72.28 l S
+BT /F1 9 Tf 221.10 59.36 Td (control: 5 cm) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000001408 00000 n 
+0000001540 00000 n 
+0000002730 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2862
+%%EOF

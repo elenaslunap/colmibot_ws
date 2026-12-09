@@ -1096,6 +1096,7 @@ Entorno de simulación en Gazebo (`escenario1.sdf`) que representa un almacén c
    |---|---|
    | Sistema completo por defecto (ruta + obstáculos + 3 ArUco + panel) | `ros2 launch colmibot_inspect colmibot_escenario1.launch.py` |
    | Sin obstáculos dinámicos (recorrido continuo sin pausas manuales) | `ros2 launch colmibot_inspect colmibot_escenario1.launch.py obstaculos:=false` |
+   | VM sin GPU (Parallels): robot sin mallas, mismos ArUco y cajas rojas | agregar `robot_simple:=true` |
    | Solo ambiente en Gazebo (sin ruta ni panel de inspección) | `ros2 launch robot_description gazebo_escenario1.launch.py` |
 
 #### Notas
