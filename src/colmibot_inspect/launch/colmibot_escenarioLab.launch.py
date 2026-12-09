@@ -58,8 +58,11 @@ def generate_launch_description():
     robot_simple = LaunchConfiguration('robot_simple')
     sim = {'use_sim_time': True}
     # Obstaculos con el robot simple (los mismos que gazebo_escenarioLab.launch.py)
-    simple_obstaculos = IfCondition(PythonExpression([
-        "'", robot_simple, "' == 'true' and '", obstaculos, "' == 'true'"]))
+    simple_caja_tiempo = IfCondition(PythonExpression([
+        "'", robot_simple, "' == 'true' and '", obstaculos, "' == 'true' and '",
+        ruta, "' != 'true'"]))
+    caja_al_regreso = IfCondition(PythonExpression([
+        "'", obstaculos, "' == 'true' and '", ruta, "' == 'true'"]))
     simple_persona = IfCondition(PythonExpression([
         "'", robot_simple, "' == 'true' and '", obstaculos, "' == 'true' and '",
         persona_fija, "' == 'true'"]))
@@ -105,7 +108,10 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(mundo),
             launch_arguments={'obstaculos': obstaculos,
-                              'persona_fija': persona_fija}.items(),
+                              'persona_fija': persona_fija,
+                              # Con ruta, la caja la crea caja_regreso_lab al regresar
+                              'caja_por_tiempo': PythonExpression(
+                                  ["'false' if '", ruta, "' == 'true' else 'true'"])}.items(),
             condition=UnlessCondition(robot_simple)),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(mundo_simple),
@@ -131,9 +137,14 @@ def generate_launch_description():
                  parameters=[{'world_name': 'escenarioLab',
                               'entity_name': 'persona_geometrica',
                               'entity_type': 'MODEL'}])]),
-        TimerAction(period=35.0, condition=simple_obstaculos, actions=[
+        # Sin ruta (manejo manual): caja por tiempo en (2.40, -0.25), como el original
+        TimerAction(period=35.0, condition=simple_caja_tiempo, actions=[
             Node(package='ros_gz_sim', executable='create', output='screen',
                  arguments=['-file', obstaculo_sdf, '-name', 'obstaculo_regreso'])]),
+        # Con ruta: la caja aparece hasta que el robot regresa (wp 5), en (4.00, -0.25),
+        # lejos de los ArUco, para no estorbar la inspeccion (ambos modelos de robot)
+        Node(package='robot_description', executable='caja_regreso_lab.py',
+             output='screen', parameters=[sim], condition=caja_al_regreso),
 
         # 2. Componentes
         Node(package='colmibot_inspect', executable='tof_to_range',

@@ -32,7 +32,15 @@ def generate_launch_description():
         default_value="true",
         description="Activa (true) o desactiva (false) la persona y el obstaculo de regreso",
     )
-    usar_obstaculos = IfCondition(LaunchConfiguration("obstaculos"))
+    caja_por_tiempo_arg = DeclareLaunchArgument(
+        "caja_por_tiempo",
+        default_value="true",
+        description="true: caja roja en (2.40, -0.25) a los 35 s; false: no la crea aqui "
+                    "(colmibot_escenarioLab con ruta:=true la crea al regresar, caja_regreso_lab)",
+    )
+    usar_obstaculos = IfCondition(PythonExpression([
+        "'", LaunchConfiguration("obstaculos"), "' == 'true' and '",
+        LaunchConfiguration("caja_por_tiempo"), "' == 'true'"]))
 
     persona_fija_arg = DeclareLaunchArgument(
         "persona_fija",
@@ -115,6 +123,7 @@ def generate_launch_description():
     return LaunchDescription([
         obstaculos_arg,
         persona_fija_arg,
+        caja_por_tiempo_arg,
         AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", os.path.dirname(pkg)),
         AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", os.path.join(pkg, "models")),
         IncludeLaunchDescription(

@@ -6,5 +6,6 @@ install(DIRECTORY urdf meshes launch rviz config worlds models
 ament_package()
 install(PROGRAMS
   scripts/obstaculos_escenario1.py
+  scripts/caja_regreso_lab.py
   DESTINATION lib/${PROJECT_NAME}
 )
